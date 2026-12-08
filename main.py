@@ -11,7 +11,10 @@ numbers, no clock. The output file is written without a trailing newline.
 
 import os
 
-LINE = (
+# Competition gate (see requirements): the entry must be exactly one
+# line of UTF-8 text, 1-200 characters, with no trailing newline.
+# This line is 109 characters, so it sits inside the gate.
+CAPTCHA_LINE = (
     "Please click every bicycle to prove you are human. "
     "I am a robot, and I have never once had to prove anything."
 )
@@ -41,13 +44,15 @@ def _self_check(line: str) -> None:
 
 
 def main() -> None:
-    _self_check(LINE)
+    # Validate the named constant against the competition gate before
+    # writing anything: a rejected entry must never be written silently.
+    _self_check(CAPTCHA_LINE)
     path = _output_path()
     directory = os.path.dirname(path)
     if directory:
         os.makedirs(directory, exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="") as handle:
-        handle.write(LINE)
+        handle.write(CAPTCHA_LINE)
     os.chmod(path, 0o644)
 
 
